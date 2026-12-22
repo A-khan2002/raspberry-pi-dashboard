@@ -1,0 +1,11 @@
+{
+  "poll_seconds": 10,
+  "devices": [
+    {"name": "Weather station", "url": "http://weather.local/data.json"},
+    {"name": "Bicycle generator", "serial": "/dev/ttyUSB0", "baud": 9600}
+  ],
+  "alerts": [
+    {"device": "Weather station", "field": "temperature", "above": 40},
+    {"device": "Bicycle generator", "field": "volts", "below": 11.5}
+  ]
+}

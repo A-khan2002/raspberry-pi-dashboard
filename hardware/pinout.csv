@@ -1,0 +1,6 @@
+Part,Part pin,Connect to,Name in code
+Alert LED,+ (330 ohm),11 GPIO17,LED_PIN
+Alert LED,−,GND,
+Active buzzer 3.3 V,+,13 GPIO27,BUZZER_PIN
+Active buzzer 3.3 V,−,GND,
+Raspberry Pi,14 GND,GND,

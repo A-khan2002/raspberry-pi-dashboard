@@ -1,0 +1,8 @@
+build/
+*.elf
+*.hex
+test_logic
+__pycache__/
+readings.db
+devices.json
+.DS_Store

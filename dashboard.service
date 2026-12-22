@@ -1,0 +1,12 @@
+[Unit]
+Description=Project dashboard
+After=network-online.target
+
+[Service]
+WorkingDirectory=/home/pi/raspberry-pi-dashboard
+ExecStart=/usr/bin/python3 app/dashboard.py
+Restart=on-failure
+User=pi
+
+[Install]
+WantedBy=multi-user.target

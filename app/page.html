@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Project dashboard</title><style>
+body{font:16px system-ui,sans-serif;margin:0 auto;max-width:960px;padding:24px;background:#f3f5f4;color:#17302b}
+h1{font-size:24px}h2{font-size:18px;margin:26px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+button{all:unset;cursor:pointer;background:#fff;border-radius:8px;padding:12px;border:2px solid transparent}
+button:focus-visible,button.on{border-color:#0b7a5c}b{display:block;font-size:24px}
+.old{opacity:.45}#alerts{color:#b3261e;font-weight:600}
+svg{width:100%;height:220px;background:#fff;border-radius:8px}
+</style></head><body><h1>Project dashboard</h1><div id="alerts"></div><div id="devices">Waiting for the first reading…</div>
+<h2 id="title">Click a value to see the last 24 hours</h2>
+<svg viewBox="0 0 900 220" preserveAspectRatio="none"><polyline id="line" fill="none" stroke="#0b7a5c" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>
+<div id="range"></div><script>
+let sel=null;const $=i=>document.getElementById(i);
+async function refresh(){try{const r=await(await fetch('/api/latest')).json();
+$('alerts').textContent=r.alerts.length?'Alert: '+r.alerts.join(' | '):'';
+const box=$('devices');if(Object.keys(r.devices).length)box.replaceChildren();
+for(const [d,fields] of Object.entries(r.devices)){const h=document.createElement('h2');h.textContent=d;
+const g=document.createElement('div');g.className='grid';
+for(const [f,o] of Object.entries(fields)){const b=document.createElement('button');
+const v=document.createElement('b');v.textContent=+o.value.toFixed(2);b.append(f.replaceAll('_',' '),v);
+if(Date.now()/1000-o.time>60)b.classList.add('old');if(sel&&sel[0]===d&&sel[1]===f)b.classList.add('on');
+b.onclick=()=>{sel=[d,f];refresh()};g.append(b)}box.append(h,g)}
+if(sel){const p=await(await fetch('/api/history?'+new URLSearchParams({device:sel[0],field:sel[1]}))).json();
+$('title').textContent=sel.join(': ');if(p.length>1){const v=p.map(x=>x[1]),a=Math.min(...v),b=Math.max(...v),t0=p[0][0],t1=p.at(-1)[0];
+$('line').setAttribute('points',p.map(([t,y])=>((t-t0)/(t1-t0||1)*900)+','+(205-(y-a)/(b-a||1)*190)).join(' '));
+$('range').textContent='min '+a.toFixed(2)+', max '+b.toFixed(2)}}}catch(e){$('alerts').textContent='Dashboard is not reachable'}}
+refresh();setInterval(refresh,5000)</script></body></html>
