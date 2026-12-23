@@ -6,7 +6,7 @@ One web page for all projects: it collects data from Wi-Fi devices (JSON) and US
 
 *Screenshot of the dashboard with simulated data.*
 
-**[Project page](https://a-khan2002.github.io/projects/raspberry-pi-dashboard/)** · Part of the [embedded projects collection](../README.md)
+**[Project page](https://a-khan2002.github.io/raspberry-pi-dashboard/)** · Part of the [embedded projects collection](https://github.com/A-khan2002/projects)
 
 > **Status:** The project notes say the app was tested on a PC with simulated devices. Test run on Windows, 23 December 2026: **1 of 2 tests passed**. The other fails on Windows because two readings are stored in the same clock tick (see [Limitations](#limitations)).
 
